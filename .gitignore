@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# C++ / CUDA builds
+build/
+dist/
+*.egg-info/
+*.so
+*.pyd
+*.dll
+*.lib
+*.exp
+*.obj
+*.o
+
+# Nsight Compute / Systems profiling artifacts
+*.ncu-rep
+*.nsys-rep
+*.sqlite
+
+# Editors & OS
+.vscode/
+.idea/
+.DS_Store
