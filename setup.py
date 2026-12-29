@@ -13,6 +13,7 @@ setup(
                 "csrc/bindings.cpp",
                 "csrc/fused_add_layernorm.cu",
             ],
+            extra_compile_args={"nvcc": ["-lineinfo"]},
         )
     ],
     cmdclass={"build_ext": BuildExtension},
