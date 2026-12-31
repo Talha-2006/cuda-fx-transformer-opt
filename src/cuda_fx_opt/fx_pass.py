@@ -1,4 +1,5 @@
 from __future__ import annotations
+from typing import Any, Literal, overload
 
 from dataclasses import dataclass
 import operator
@@ -88,6 +89,22 @@ def _check_tensor_meta(
 
     return True
 
+@overload
+def fuse_add_layernorm(
+    model: nn.Module,
+    *,
+    example_inputs: torch.Tensor | tuple[Any, ...] | None = None,
+    return_stats: Literal[False] = False,
+) -> fx.GraphModule: ...
+
+
+@overload
+def fuse_add_layernorm(
+    model: nn.Module,
+    *,
+    example_inputs: torch.Tensor | tuple[Any, ...] | None = None,
+    return_stats: Literal[True],
+) -> tuple[fx.GraphModule, FusionStats]: ...
 
 def fuse_add_layernorm(
     model: nn.Module,
